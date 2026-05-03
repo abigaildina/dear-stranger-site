@@ -1,0 +1,596 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Dear Stranger Project</title>
+  <meta name="description" content="Gentle reminders. Soft truths. Soul notes for the journey." />
+
+  <!--
+    FONTS
+    Cormorant Garamond  - editorial serif for headings
+    DM Sans             - clean sans-serif for body + UI
+  -->
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,300;0,400;0,500;1,300;1,400&family=DM+Sans:opsz,wght@9..40,300;9..40,400;9..40,500&display=swap" rel="stylesheet" />
+
+  <link rel="stylesheet" href="styles.css" />
+</head>
+<body>
+
+  <!-- ============================================================
+       NAVIGATION
+       All links lowercase. Logo is brand anchor.
+  ============================================================ -->
+  <nav class="nav" id="nav">
+    <a class="nav__logo" href="#">Dear Stranger Project</a>
+
+    <ul class="nav__links" role="list">
+      <li><a href="#about">about</a></li>
+      <li><a href="#notes">soul notes</a></li>
+      <li><a href="#drops">city drops</a></li>
+      <li><a href="#archive">find us</a></li>
+      <li><a href="#contact">connect</a></li>
+    </ul>
+
+    <!-- Mobile hamburger toggle -->
+    <button class="nav__toggle" id="navToggle" aria-label="open menu" aria-expanded="false">
+      <span></span>
+      <span></span>
+    </button>
+  </nav>
+
+  <!-- Mobile full-screen nav drawer -->
+  <div class="nav__drawer" id="navDrawer" aria-hidden="true">
+    <ul role="list">
+      <li><a href="#about"   class="drawer__link">about</a></li>
+      <li><a href="#notes"   class="drawer__link">soul notes</a></li>
+      <li><a href="#drops"   class="drawer__link">city drops</a></li>
+      <li><a href="#archive" class="drawer__link">find us</a></li>
+      <li><a href="#contact" class="drawer__link">connect</a></li>
+    </ul>
+  </div>
+
+
+  <!-- ============================================================
+       HERO
+       Replace assets/hero.jpg with your own image.
+       Replace assets/paper.jpg with your paper texture.
+  ============================================================ -->
+  <section class="hero" id="hero">
+
+    <!-- Layer 1: background photo (blurred, dimmed) -->
+    <div class="hero__bg" style="background-image: url('assets/hero.jpg');"></div>
+
+    <!-- Layer 2: paper texture overlay for warmth -->
+    <div class="hero__texture" style="background-image: url('assets/paper.jpg');"></div>
+
+    <!-- Layer 3: gradient vignette -->
+    <div class="hero__vignette"></div>
+
+    <!-- Content -->
+    <div class="hero__content">
+      <p class="hero__eyebrow">Dear Stranger Project</p>
+
+      <img class="hero__logo" src="assets/logo.png" alt="Dear Stranger Project logo" />
+
+      <p class="hero__subtitle">
+        Gentle reminders. Soft truths.<br>
+        Soul notes for the journey.
+      </p>
+
+      <p class="hero__body">
+        a quiet place to return to yourself.
+      </p>
+
+      <div class="hero__actions">
+        <a href="#notes"   class="btn btn--primary">read a note</a>
+        <a href="#archive" class="btn btn--ghost">follow the project</a>
+      </div>
+    </div>
+
+    <!-- Scroll indicator line -->
+    <div class="hero__scroll-hint" aria-hidden="true">
+      <span></span>
+    </div>
+
+  </section>
+
+
+  <!-- ============================================================
+       ABOUT
+       Keep text grounded, lowercase, minimal.
+  ============================================================ -->
+  <section class="section about" id="about">
+
+    <!-- Soft warm gradient wash behind section -->
+    <div class="about__wash"></div>
+
+    <div class="container container--narrow">
+
+      <div class="about__lead">
+        <p class="label">what we are</p>
+        <h2 class="section__heading">
+          a project built on<br>
+          <em>quiet presence</em>
+        </h2>
+      </div>
+
+      <div class="about__body">
+        <p>
+          Dear Stranger Project is a soul-centered platform for emotional awareness,
+          collective healing, and cultural restoration.
+        </p>
+        <p>
+          we believe stillness is a form of resistance.<br>
+          we believe you are more than your productivity.<br>
+          we believe healing is a birthright. not a luxury.
+        </p>
+        <p>
+          through digital storytelling and physical city activations,
+          we create small, intentional moments of care
+          designed to help you slow down, reflect, and reconnect.
+        </p>
+      </div>
+
+      <!-- Three belief pillars -->
+      <div class="about__pillars">
+
+        <div class="pillar">
+          <div class="pillar__mark">✦</div>
+          <h3>emotional presence</h3>
+          <p>soul notes and quiet reminders that meet you where you are.</p>
+        </div>
+
+        <div class="pillar">
+          <div class="pillar__mark">◌</div>
+          <h3>digital + physical</h3>
+          <p>notes that live online and notes left in your city, waiting to be found.</p>
+        </div>
+
+        <div class="pillar">
+          <div class="pillar__mark">◇</div>
+          <h3>community care</h3>
+          <p>a growing ecosystem of people who choose to show up for each other.</p>
+        </div>
+
+      </div>
+
+    </div>
+  </section>
+
+
+  <!-- ============================================================
+       SOUL NOTES
+       Edit note text freely. Keep: lowercase, short lines, no clichés.
+       Replace assets/paper.jpg with your texture if desired.
+  ============================================================ -->
+  <section class="section notes" id="notes">
+
+    <!-- Textured background wash -->
+    <div class="notes__bg" style="background-image: url('assets/paper.jpg');"></div>
+    <div class="notes__gradient"></div>
+
+    <div class="container">
+
+      <div class="section__header">
+        <p class="label">soul notes</p>
+        <h2 class="section__heading">for whoever needs this</h2>
+        <p class="section__sub">quiet words. real feelings.</p>
+      </div>
+
+      <div class="notes__grid">
+
+        <!-- Note 1: wide card -->
+        <article class="note-card note-card--wide" aria-label="soul note">
+          <div class="note-card__paper">
+            <p class="note-card__salutation">dear stranger,</p>
+            <p>
+              even if you move slowly today<br>
+              you are still moving.<br>
+              <br>
+              and you've made it through<br>
+              every day like this before.<br>
+              <br>
+              grace is still here.<br>
+              so are you.
+            </p>
+          </div>
+          <div class="note-card__corner" aria-hidden="true"></div>
+          <div class="note-card__pin"    aria-hidden="true"></div>
+        </article>
+
+        <!-- Note 2 -->
+        <article class="note-card" aria-label="soul note">
+          <div class="note-card__paper">
+            <p class="note-card__salutation">dear stranger,</p>
+            <p>
+              you are not behind.<br>
+              you are rebuilding.
+            </p>
+            <p class="note-card__sig">DSP</p>
+          </div>
+          <div class="note-card__corner" aria-hidden="true"></div>
+        </article>
+
+        <!-- Note 3 -->
+        <article class="note-card" aria-label="soul note">
+          <div class="note-card__paper">
+            <p class="note-card__salutation">dear stranger,</p>
+            <p>
+              not everything you're building<br>
+              needs to be visible yet.<br>
+              <br>
+              some things are meant to be<br>
+              protected while they grow.
+            </p>
+          </div>
+          <div class="note-card__corner" aria-hidden="true"></div>
+        </article>
+
+        <!-- Note 4 -->
+        <article class="note-card" aria-label="soul note">
+          <div class="note-card__paper">
+            <p class="note-card__salutation">dear stranger,</p>
+            <p>
+              rest is not the opposite of progress.<br>
+              it is part of it.
+            </p>
+            <p class="note-card__sig">DSP</p>
+          </div>
+          <div class="note-card__corner" aria-hidden="true"></div>
+          <div class="note-card__pin"    aria-hidden="true"></div>
+        </article>
+
+        <!-- Note 5 -->
+        <article class="note-card" aria-label="soul note">
+          <div class="note-card__paper">
+            <p class="note-card__salutation">dear stranger,</p>
+            <p>
+              your softness is not weakness.<br>
+              it is one of the most honest<br>
+              things about you.
+            </p>
+          </div>
+          <div class="note-card__corner" aria-hidden="true"></div>
+        </article>
+
+        <!-- Note 6 -->
+        <article class="note-card" aria-label="soul note">
+          <div class="note-card__paper">
+            <p class="note-card__salutation">dear stranger,</p>
+            <p>
+              you do not have to earn<br>
+              the right to take up space.<br>
+              <br>
+              you already belong here.<br>
+              exactly as you are.<br>
+              exactly right now.
+            </p>
+          </div>
+          <div class="note-card__corner" aria-hidden="true"></div>
+        </article>
+
+      </div><!-- /notes__grid -->
+    </div>
+  </section>
+
+
+  <!-- ============================================================
+       CITY DROPS
+       Replace image paths: assets/drop-[city].jpg
+       Baltimore note is exact. Others follow DSP voice.
+  ============================================================ -->
+  <section class="section drops" id="drops">
+
+    <div class="drops__wash"></div>
+
+    <div class="container">
+
+      <div class="section__header">
+        <p class="label">city drops</p>
+        <h2 class="section__heading">notes left in the world</h2>
+        <p class="section__sub">
+          physical notes placed in public spaces.<br>
+          waiting for the right person to find them.
+        </p>
+      </div>
+
+      <div class="drops__grid">
+
+        <!-- Drop: Baltimore -->
+        <div class="drop-card">
+          <!-- Replace: assets/drop-baltimore.jpg -->
+          <div class="drop-card__image"></div>
+          <div class="drop-card__body">
+            <div class="drop-card__header">
+              <p class="drop-card__city">Baltimore, MD</p>
+              <span class="drop-card__badge">first</span>
+            </div>
+            <!-- Exact note content as specified -->
+            <blockquote class="drop-card__note">
+              your dreams aren't too big.<br>
+              they chose you for a reason.<br>
+              start anyway.<br>
+              the world is waiting.
+            </blockquote>
+            <p class="drop-card__meta">notes placed across the city</p>
+          </div>
+        </div>
+
+        <!-- Drop: Chicago -->
+        <div class="drop-card">
+          <!-- Replace: assets/drop-chicago.jpg -->
+          <div class="drop-card__image"></div>
+          <div class="drop-card__body">
+            <div class="drop-card__header">
+              <p class="drop-card__city">Chicago, IL</p>
+              <span class="drop-card__badge">upcoming</span>
+            </div>
+            <blockquote class="drop-card__note">
+              the city moves fast.<br>
+              you don't have to.<br>
+              <br>
+              this note found you<br>
+              because you needed it.
+            </blockquote>
+            <p class="drop-card__meta">drop in progress</p>
+          </div>
+        </div>
+
+        <!-- Drop: St. Louis -->
+        <div class="drop-card">
+          <!-- Replace: assets/drop-stlouis.jpg -->
+          <div class="drop-card__image"></div>
+          <div class="drop-card__body">
+            <div class="drop-card__header">
+              <p class="drop-card__city">St. Louis, MO</p>
+              <span class="drop-card__badge">upcoming</span>
+            </div>
+            <blockquote class="drop-card__note">
+              someone thought of you<br>
+              before they even knew you.<br>
+              <br>
+              that's what this is.
+            </blockquote>
+            <p class="drop-card__meta">drop in progress</p>
+          </div>
+        </div>
+
+        <!-- Drop: Atlanta -->
+        <div class="drop-card">
+          <!-- Replace: assets/drop-atlanta.jpg -->
+          <div class="drop-card__image"></div>
+          <div class="drop-card__body">
+            <div class="drop-card__header">
+              <p class="drop-card__city">Atlanta, GA</p>
+              <span class="drop-card__badge">upcoming</span>
+            </div>
+            <blockquote class="drop-card__note">
+              you've been carrying a lot.<br>
+              it's okay to set it down<br>
+              for a moment.<br>
+              you are allowed to rest here.
+            </blockquote>
+            <p class="drop-card__meta">drop in progress</p>
+          </div>
+        </div>
+
+      </div><!-- /drops__grid -->
+
+      <p class="drops__coda">
+        more cities on the horizon.<br>
+        <a href="#contact">reach out if yours should be next.</a>
+      </p>
+
+    </div>
+  </section>
+
+
+  <!-- ============================================================
+       ARCHIVE / DIGITAL PRESENCE
+       Update social links with real URLs before publishing.
+  ============================================================ -->
+  <section class="section archive" id="archive">
+
+    <!-- Background image: replace assets/archive-bg.jpg -->
+    <div class="archive__bg" style="background-image: url('assets/archive-bg.jpg');"></div>
+    <div class="archive__overlay"></div>
+
+    <div class="container container--narrow">
+
+      <div class="section__header">
+        <p class="label">find us</p>
+        <h2 class="section__heading">the ongoing archive</h2>
+        <p class="section__sub">
+          every note, every drop, every reminder<br>
+          collected and shared in the open.
+        </p>
+      </div>
+
+      <div class="archive__platforms">
+
+        <!-- Instagram: update href before publishing -->
+        <a class="platform-link" href="https://instagram.com/dearstrangernotes" target="_blank" rel="noopener noreferrer">
+          <div class="platform-link__icon" aria-hidden="true">
+            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5">
+              <rect x="2" y="2" width="20" height="20" rx="5" ry="5"/>
+              <circle cx="12" cy="12" r="4"/>
+              <circle cx="17.5" cy="6.5" r="0.5" fill="currentColor" stroke="none"/>
+            </svg>
+          </div>
+          <div class="platform-link__text">
+            <span class="platform-link__name">Instagram</span>
+            <span class="platform-link__handle">@dearstrangernotes</span>
+          </div>
+          <span class="platform-link__arrow" aria-hidden="true">→</span>
+        </a>
+
+        <!-- Facebook: update href before publishing -->
+        <a class="platform-link" href="https://www.facebook.com/profile.php?id=61564731377401" target="_blank" rel="noopener noreferrer">
+          <div class="platform-link__icon" aria-hidden="true">
+            <svg viewBox="0 0 24 24" fill="currentColor">
+              <path d="M22 12.061C22 6.505 17.523 2 12 2S2 6.505 2 12.061C2 17.083 5.657 21.245 10.438 22v-7.03H7.898v-2.909h2.54V9.845c0-2.522 1.492-3.915 3.777-3.915 1.094 0 2.238.196 2.238.196v2.476h-1.261c-1.243 0-1.63.776-1.63 1.571v1.888h2.773l-.443 2.909h-2.33V22C18.343 21.245 22 17.083 22 12.061z"/>
+            </svg>
+          </div>
+          <div class="platform-link__text">
+            <span class="platform-link__name">Facebook</span>
+            <span class="platform-link__handle">Dear Stranger Project</span>
+          </div>
+          <span class="platform-link__arrow" aria-hidden="true">→</span>
+        </a>
+
+        <!-- TikTok: update href before publishing -->
+        <a class="platform-link" href="https://tiktok.com/@dearstrangernotes" target="_blank" rel="noopener noreferrer">
+          <div class="platform-link__icon" aria-hidden="true">
+            <svg viewBox="0 0 24 24" fill="currentColor">
+              <path d="M16.6 2c.3 2.6 1.8 4.2 4.4 4.4v3.1c-1.5.1-2.8-.3-4.3-1.2v6.4c0 8.1-8.8 10.7-12.4 4.9-2.3-3.7-.9-10.2 6.5-10.5v3.3c-.5.1-1 .2-1.5.4-1.4.5-2.2 1.5-2 3 .4 2.9 5.7 3.8 5.3-1.9V2h4z"/>
+            </svg>
+          </div>
+          <div class="platform-link__text">
+            <span class="platform-link__name">TikTok</span>
+            <span class="platform-link__handle">@dearstrangernotes</span>
+          </div>
+          <span class="platform-link__arrow" aria-hidden="true">→</span>
+        </a>
+
+        <!-- Pinterest: update href before publishing -->
+        <a class="platform-link" href="https://pinterest.com/dearstrangernotes" target="_blank" rel="noopener noreferrer">
+          <div class="platform-link__icon" aria-hidden="true">
+            <svg viewBox="0 0 24 24" fill="currentColor">
+              <path d="M12 0C5.373 0 0 5.373 0 12c0 5.084 3.163 9.426 7.627 11.174-.105-.949-.2-2.405.042-3.441.218-.937 1.407-5.965 1.407-5.965s-.359-.719-.359-1.782c0-1.668.967-2.914 2.171-2.914 1.023 0 1.518.769 1.518 1.69 0 1.029-.655 2.568-.994 3.995-.283 1.194.599 2.169 1.777 2.169 2.133 0 3.772-2.249 3.772-5.495 0-2.873-2.064-4.882-5.012-4.882-3.414 0-5.418 2.561-5.418 5.207 0 1.031.397 2.138.893 2.738a.36.36 0 0 1 .083.345l-.333 1.36c-.053.22-.174.267-.402.161-1.499-.698-2.436-2.889-2.436-4.649 0-3.785 2.75-7.262 7.929-7.262 4.163 0 7.398 2.967 7.398 6.931 0 4.136-2.607 7.464-6.227 7.464-1.216 0-2.359-.632-2.75-1.378l-.748 2.853c-.271 1.043-1.002 2.35-1.492 3.146C9.57 23.812 10.763 24 12 24c6.627 0 12-5.373 12-12S18.627 0 12 0z"/>
+            </svg>
+          </div>
+          <div class="platform-link__text">
+            <span class="platform-link__name">Pinterest</span>
+            <span class="platform-link__handle">@dearstrangernotes</span>
+          </div>
+          <span class="platform-link__arrow" aria-hidden="true">→</span>
+        </a>
+
+        <!-- Twitter / X: update href before publishing -->
+        <a class="platform-link" href="https://x.com/soulnotesdaily" target="_blank" rel="noopener noreferrer">
+          <div class="platform-link__icon" aria-hidden="true">
+            <svg viewBox="0 0 24 24" fill="currentColor">
+              <path d="M18.244 2.25h3.308l-7.227 8.26 8.502 11.24H16.17l-5.214-6.817L4.99 21.75H1.68l7.73-8.835L1.254 2.25H8.08l4.713 6.231zm-1.161 17.52h1.833L7.084 4.126H5.117z"/>
+            </svg>
+          </div>
+          <div class="platform-link__text">
+            <span class="platform-link__name">Twitter / X</span>
+            <span class="platform-link__handle">@soulnotesdaily</span>
+          </div>
+          <span class="platform-link__arrow" aria-hidden="true">→</span>
+        </a>
+
+      </div><!-- /archive__platforms -->
+    </div>
+  </section>
+
+
+  <!-- ============================================================
+       CONTACT / COLLABORATE
+       Email: dearstrangernotesproject@gmail.com
+  ============================================================ -->
+  <section class="section contact" id="contact">
+
+    <div class="contact__wash"></div>
+
+    <div class="container container--narrow">
+
+      <div class="section__header">
+        <p class="label">connect</p>
+        <h2 class="section__heading">
+          let's build something<br>
+          <em>quiet together</em>
+        </h2>
+      </div>
+
+      <p class="contact__intro">
+        if something here moved you, or if you feel called to be part of what we're building,
+        we'd love to hear from you.
+      </p>
+
+      <div class="contact__cards">
+
+        <!-- Card: Partnerships -->
+        <div class="contact-card">
+          <div class="contact-card__icon" aria-hidden="true">✦</div>
+          <h3>partnerships</h3>
+          <p>
+            we work with brands, organizations, and spaces that share a commitment
+            to emotional care and intentional community.
+          </p>
+          <a href="mailto:dearstrangernotesproject@gmail.com?subject=Partnership Inquiry" class="contact-card__link">
+            reach out →
+          </a>
+        </div>
+
+        <!-- Card: Community Collaboration -->
+        <div class="contact-card">
+          <div class="contact-card__icon" aria-hidden="true">◌</div>
+          <h3>community collaboration</h3>
+          <p>
+            artists, writers, organizers, healers. if your work lives in this space,
+            we want to know you.
+          </p>
+          <a href="mailto:dearstrangernotesproject@gmail.com?subject=Community Collaboration" class="contact-card__link">
+            introduce yourself →
+          </a>
+        </div>
+
+        <!-- Card: City Expansion -->
+        <div class="contact-card">
+          <div class="contact-card__icon" aria-hidden="true">◇</div>
+          <h3>bring DSP to your city</h3>
+          <p>
+            interested in hosting a city drop or activating a community moment
+            where you are?
+          </p>
+          <a href="mailto:dearstrangernotesproject@gmail.com?subject=City Drop Request" class="contact-card__link">
+            let's talk →
+          </a>
+        </div>
+
+      </div><!-- /contact__cards -->
+
+      <!-- Direct email CTA -->
+      <div class="contact__closing">
+        <p>or simply write to us</p>
+        <a href="mailto:dearstrangernotesproject@gmail.com" class="contact__email">
+          dearstrangernotesproject@gmail.com
+        </a>
+      </div>
+
+    </div>
+  </section>
+
+
+  <!-- ============================================================
+       FOOTER
+  ============================================================ -->
+  <footer class="footer">
+    <div class="container">
+
+      <p class="footer__logo">dear stranger project</p>
+      <p class="footer__tagline">one note. one moment. one community at a time.</p>
+
+      <nav class="footer__nav" aria-label="footer navigation">
+        <a href="#about">about</a>
+        <a href="#notes">soul notes</a>
+        <a href="#drops">city drops</a>
+        <a href="#contact">connect</a>
+      </nav>
+
+      <!-- Updated year: 2026 -->
+      <p class="footer__copy">
+        &copy; 2026 Dear Stranger Project. made with quiet intention.
+      </p>
+
+    </div>
+  </footer>
+
+
+  <script src="script.js"></script>
+</body>
+</html>

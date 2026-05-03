@@ -1,0 +1,1271 @@
+/* ============================================================
+   DEAR STRANGER PROJECT — styles.css (v2)
+   Refined: stronger hierarchy, physical card feel,
+   immersive hero, textured washes, no flat whites.
+   ============================================================ */
+
+
+/* ============================================================
+   1. CSS VARIABLES
+   Edit all brand colors, fonts, and spacing here.
+   ============================================================ */
+:root {
+  /* Brand Colors */
+  --cream:         #F5EFE8;   /* Primary background */
+  --cream-warm:    #F1E8DF;   /* Slightly deeper warm cream */
+  --beige:         #E8DED5;   /* Secondary background */
+  --beige-mid:     #D8CAC0;   /* Mid-tone beige for borders/dividers */
+  --blush:         #BFA6A0;   /* Soft accent */
+  --blush-light:   #D8C8C2;   /* Lighter accent for hover states */
+  --brown:         #6B4F4F;   /* Deep accent — primary heading color */
+  --brown-deep:    #4E3A3A;   /* Deeper brown for high-contrast moments */
+  --charcoal:      #2F2F2F;   /* Primary text */
+  --gray:          #6D6D6D;   /* Secondary text */
+  --gray-light:    #9A9087;   /* Tertiary / metadata text */
+  --white-warm:    #FBF7F3;   /* Warm white for cards */
+  --paper:         #F9F3EC;   /* Paper card background */
+  --paper-aged:    #F2E9DF;   /* Slightly aged paper for variation */
+
+  /* Typography */
+  --font-serif:    'Cormorant Garamond', Georgia, 'Times New Roman', serif;
+  --font-sans:     'DM Sans', system-ui, -apple-system, sans-serif;
+
+  /* Sizing */
+  --max-width:     1120px;
+  --narrow-width:  700px;
+  --nav-height:    68px;
+
+  /* Spacing scale */
+  --space-xs:      0.5rem;    /*  8px */
+  --space-sm:      1rem;      /* 16px */
+  --space-md:      2rem;      /* 32px */
+  --space-lg:      4rem;      /* 64px */
+  --space-xl:      8rem;      /* 128px */
+  --space-2xl:     12rem;     /* 192px */
+
+  /* Shadows — warm-tinted, not cold gray */
+  --shadow-sm:     0 2px 8px  rgba(107, 79, 79, 0.07);
+  --shadow-card:   0 6px 24px rgba(107, 79, 79, 0.10),
+                   0 2px 8px  rgba(107, 79, 79, 0.06);
+  --shadow-lift:   0 14px 40px rgba(107, 79, 79, 0.15),
+                   0 4px 12px rgba(107, 79, 79, 0.08);
+  --shadow-note:   3px 5px 18px rgba(107, 79, 79, 0.12),
+                   1px 2px 6px  rgba(107, 79, 79, 0.08);
+
+  /* Motion */
+  --ease-out:      cubic-bezier(0.16, 1, 0.3, 1);
+  --ease-in-out:   cubic-bezier(0.4, 0, 0.2, 1);
+  --duration:      0.45s;
+  --duration-fast: 0.25s;
+
+  /* Border radius */
+  --radius-sm:     3px;
+  --radius-md:     6px;
+  --radius-pill:   40px;
+}
+
+
+/* ============================================================
+   2. RESET + BASE
+   ============================================================ */
+*, *::before, *::after {
+  box-sizing: border-box;
+  margin: 0;
+  padding: 0;
+}
+
+html {
+  scroll-behavior: smooth;
+  font-size: 16px;
+}
+
+body {
+  background-color: var(--cream);
+  color: var(--charcoal);
+  font-family: var(--font-sans);
+  font-weight: 300;
+  line-height: 1.75;
+  -webkit-font-smoothing: antialiased;
+  -moz-osx-font-smoothing: grayscale;
+  overflow-x: hidden;
+}
+
+img { max-width: 100%; display: block; }
+a   { color: inherit; text-decoration: none; }
+ul  { list-style: none; }
+
+/* Reset blockquote */
+blockquote {
+  margin: 0;
+  padding: 0;
+  font-style: normal;
+  border: none;
+}
+
+
+/* ============================================================
+   3. TYPOGRAPHY — Global
+   ============================================================ */
+
+/* Section label — small all-caps */
+.label {
+  display: block;
+  font-family: var(--font-sans);
+  font-size: 0.68rem;
+  font-weight: 500;
+  letter-spacing: 0.22em;
+  text-transform: uppercase;
+  color: var(--blush);
+  margin-bottom: 1rem;
+}
+
+/* Section heading — editorial serif */
+.section__heading {
+  font-family: var(--font-serif);
+  font-size: clamp(2.2rem, 4.5vw, 3.4rem);
+  font-weight: 300;
+  line-height: 1.15;
+  color: var(--brown);
+  letter-spacing: -0.01em;
+  margin-bottom: 1rem;
+}
+
+.section__heading em {
+  font-style: italic;
+  font-weight: 300;
+}
+
+/* Section sub — body description under heading */
+.section__sub {
+  font-size: 1rem;
+  color: var(--gray);
+  line-height: 1.75;
+  max-width: 44ch;
+  margin: 0 auto;
+}
+
+.section__header {
+  text-align: center;
+  margin-bottom: var(--space-lg);
+}
+
+
+/* ============================================================
+   4. LAYOUT UTILITIES
+   ============================================================ */
+.container {
+  max-width: var(--max-width);
+  margin: 0 auto;
+  padding: 0 var(--space-md);
+}
+
+.container--narrow {
+  max-width: var(--narrow-width);
+}
+
+.section {
+  padding: var(--space-xl) 0;
+  position: relative;
+  overflow: hidden;
+}
+
+
+/* ============================================================
+   5. BUTTONS
+   ============================================================ */
+.btn {
+  display: inline-block;
+  font-family: var(--font-sans);
+  font-size: 0.78rem;
+  font-weight: 400;
+  letter-spacing: 0.12em;
+  text-transform: lowercase;
+  padding: 0.9rem 2.4rem;
+  border-radius: var(--radius-pill);
+  transition:
+    background var(--duration) var(--ease-out),
+    color      var(--duration) var(--ease-out),
+    border-color var(--duration) var(--ease-out),
+    transform  var(--duration-fast) var(--ease-out),
+    box-shadow var(--duration) var(--ease-out);
+  cursor: pointer;
+}
+
+.btn--primary {
+  background: var(--brown);
+  color: var(--cream);
+  border: 1.5px solid var(--brown);
+}
+
+.btn--primary:hover {
+  background: var(--brown-deep);
+  border-color: var(--brown-deep);
+  transform: translateY(-1px);
+  box-shadow: 0 6px 20px rgba(107, 79, 79, 0.25);
+}
+
+.btn--ghost {
+  background: transparent;
+  color: var(--brown);
+  border: 1.5px solid var(--beige-mid);
+}
+
+.btn--ghost:hover {
+  background: var(--beige);
+  border-color: var(--blush);
+  transform: translateY(-1px);
+}
+
+
+/* ============================================================
+   6. NAVIGATION
+   ============================================================ */
+.nav {
+  position: fixed;
+  top: 0; left: 0; right: 0;
+  z-index: 100;
+  height: var(--nav-height);
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  padding: 0 2.5rem;
+  background: transparent;
+  transition:
+    background var(--duration) var(--ease-in-out),
+    box-shadow var(--duration) var(--ease-in-out);
+}
+
+/* JS class added on scroll */
+.nav--scrolled {
+  background: rgba(245, 239, 232, 0.92);
+  backdrop-filter: blur(12px) saturate(1.1);
+  -webkit-backdrop-filter: blur(12px) saturate(1.1);
+  box-shadow: 0 1px 0 var(--beige-mid);
+}
+
+.nav__logo {
+  font-family: var(--font-sans);
+  font-size: 0.78rem;
+  font-weight: 500;
+  color: var(--brown);
+  letter-spacing: 0.08em;
+  transition: opacity var(--duration) var(--ease-out);
+}
+.nav__logo:hover { opacity: 0.6; }
+
+.nav__links {
+  display: flex;
+  gap: 2.25rem;
+  align-items: center;
+}
+
+.nav__links a {
+  font-size: 0.78rem;
+  font-weight: 400;
+  letter-spacing: 0.1em;
+  color: var(--charcoal);
+  position: relative;
+  transition: color var(--duration) var(--ease-out);
+}
+
+/* Underline slide-in on hover */
+.nav__links a::after {
+  content: '';
+  position: absolute;
+  bottom: -3px;
+  left: 0;
+  width: 0;
+  height: 1px;
+  background: var(--blush);
+  transition: width var(--duration) var(--ease-out);
+}
+.nav__links a:hover { color: var(--brown); }
+.nav__links a:hover::after { width: 100%; }
+
+/* Hamburger button (mobile only) */
+.nav__toggle {
+  display: none;
+  flex-direction: column;
+  gap: 6px;
+  background: none;
+  border: none;
+  cursor: pointer;
+  padding: 6px;
+  z-index: 101;
+}
+
+.nav__toggle span {
+  display: block;
+  width: 24px;
+  height: 1px;
+  background: var(--charcoal);
+  transition:
+    transform  var(--duration) var(--ease-out),
+    opacity    var(--duration) var(--ease-out),
+    background var(--duration) var(--ease-out);
+  transform-origin: center;
+}
+
+/* Full-screen mobile drawer */
+.nav__drawer {
+  position: fixed;
+  inset: 0;
+  z-index: 99;
+  background: rgba(245, 239, 232, 0.97);
+  backdrop-filter: blur(16px);
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  opacity: 0;
+  pointer-events: none;
+  transition: opacity var(--duration) var(--ease-out);
+}
+
+.nav__drawer.is-open {
+  opacity: 1;
+  pointer-events: all;
+}
+
+.nav__drawer ul {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 2rem;
+}
+
+.drawer__link {
+  font-family: var(--font-serif);
+  font-size: 2.2rem;
+  font-weight: 300;
+  color: var(--brown);
+  letter-spacing: 0.02em;
+  transition: opacity var(--duration) var(--ease-out);
+}
+.drawer__link:hover { opacity: 0.4; }
+
+
+/* ============================================================
+   7. HERO
+   ============================================================ */
+.hero {
+  position: relative;
+  min-height: 100svh;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  text-align: center;
+  overflow: hidden;
+  padding: calc(var(--nav-height) + 1rem) var(--space-md) var(--space-lg);
+}
+
+/* Layer 1: background photo */
+.hero__bg {
+  position: absolute;
+  inset: -4%; /* slight overflow for parallax breathing room */
+  background-size: cover;
+  background-position: center;
+  background-color: var(--beige); /* fallback: no image */
+  filter: blur(1px) brightness(0.96) saturate(0.72) sepia(0.08);
+  z-index: 0;
+  will-change: transform;
+  transition: transform 0.1s linear;
+}
+
+/* Layer 2: paper texture multiply blend */
+.hero__texture {
+  position: absolute;
+  inset: 0;
+  background-size: 600px auto;
+  background-repeat: repeat;
+  background-color: var(--cream-warm); /* fallback if no texture image */
+  opacity: 0.28;
+  mix-blend-mode: multiply;
+  z-index: 1;
+}
+
+/* Layer 3: warm gradient vignette (pure CSS, no image needed) */
+.hero__vignette {
+  position: absolute;
+  inset: 0;
+  background:
+    radial-gradient(ellipse 80% 80% at 50% 50%,
+      transparent 30%,
+      rgba(241, 232, 223, 0.62) 70%,
+      rgba(226, 214, 203, 0.9) 100%),
+    linear-gradient(
+      to bottom,
+      rgba(245, 239, 232, 0.3) 0%,
+      transparent             30%,
+      transparent             70%,
+      rgba(245, 239, 232, 0.6) 100%
+    );
+  z-index: 2;
+}
+
+/* Content */
+.hero__content {
+  position: relative;
+  z-index: 3;
+  max-width: 620px;
+  animation: heroFadeUp 1.4s var(--ease-out) 0.1s both;
+}
+
+.hero__eyebrow {
+  font-size: 0.68rem;
+  letter-spacing: 0.14em;
+  text-transform: none;
+  color: var(--brown);
+  margin-bottom: 1.6rem;
+}
+
+.hero__logo {
+  width: clamp(220px, 32vw, 360px);
+  aspect-ratio: 1;
+  object-fit: contain;
+  border-radius: 50%;
+  margin: 0 auto 2rem;
+  filter: drop-shadow(0 18px 40px rgba(78, 58, 58, 0.16));
+}
+
+.hero__subtitle {
+  font-family: var(--font-serif);
+  font-size: clamp(1.15rem, 2.8vw, 1.5rem);
+  font-weight: 300;
+  font-style: italic;
+  color: var(--brown-deep);
+  line-height: 1.55;
+  margin-bottom: 1.25rem;
+}
+
+.hero__body {
+  font-size: 0.95rem;
+  color: var(--gray);
+  line-height: 1.85;
+  margin-bottom: 2.75rem;
+}
+
+.hero__actions {
+  display: flex;
+  gap: 1rem;
+  justify-content: center;
+  flex-wrap: wrap;
+}
+
+/* Animated scroll line */
+.hero__scroll-hint {
+  position: absolute;
+  bottom: 2.5rem;
+  left: 50%;
+  transform: translateX(-50%);
+  z-index: 3;
+}
+
+.hero__scroll-hint span {
+  display: block;
+  width: 1px;
+  height: 52px;
+  background: linear-gradient(to bottom, var(--blush), transparent);
+  margin: 0 auto;
+  animation: scrollPulse 2.4s ease-in-out infinite;
+  transform-origin: top;
+}
+
+@keyframes scrollPulse {
+  0%, 100% { opacity: 0; transform: scaleY(0.2); }
+  50%       { opacity: 0.8; transform: scaleY(1); }
+}
+
+@keyframes heroFadeUp {
+  from { opacity: 0; transform: translateY(32px); }
+  to   { opacity: 1; transform: translateY(0); }
+}
+
+
+/* ============================================================
+   8. ABOUT SECTION
+   ============================================================ */
+.about {
+  background: var(--white-warm);
+}
+
+/* Subtle warm gradient wash layered behind content */
+.about__wash {
+  position: absolute;
+  inset: 0;
+  background: linear-gradient(
+    160deg,
+    rgba(232, 222, 213, 0.35) 0%,
+    transparent 50%,
+    rgba(232, 222, 213, 0.2) 100%
+  );
+  pointer-events: none;
+}
+
+.about__lead {
+  margin-bottom: var(--space-lg);
+}
+
+.about__body {
+  font-size: 1.05rem;
+  color: var(--charcoal);
+  line-height: 1.95;
+  margin-bottom: var(--space-lg);
+}
+
+.about__body p { margin-bottom: 1.5rem; }
+.about__body p:last-child { margin-bottom: 0; }
+
+/* Divider before pillars */
+.about__pillars {
+  display: grid;
+  grid-template-columns: repeat(3, 1fr);
+  gap: 2.5rem;
+  padding-top: var(--space-md);
+  border-top: 1px solid var(--beige-mid);
+  margin-top: var(--space-md);
+}
+
+.pillar {
+  padding: 0.5rem 0;
+}
+
+.pillar__mark {
+  font-size: 1rem;
+  color: var(--blush);
+  margin-bottom: 1rem;
+  line-height: 1;
+}
+
+.pillar h3 {
+  font-family: var(--font-serif);
+  font-weight: 400;
+  font-size: 1.2rem;
+  color: var(--brown);
+  margin-bottom: 0.6rem;
+  line-height: 1.3;
+}
+
+.pillar p {
+  font-size: 0.9rem;
+  color: var(--gray);
+  line-height: 1.75;
+}
+
+
+/* ============================================================
+   9. SOUL NOTES SECTION
+   ============================================================ */
+.notes {
+  background: var(--cream);
+  padding: var(--space-lg) 0;
+}
+
+/* CSS noise/grain texture via SVG data URI — no image file needed */
+.notes__bg {
+  position: absolute;
+  inset: 0;
+  background-size: 600px auto;
+  background-repeat: repeat;
+  background-color: var(--cream-warm);
+  opacity: 0.2;
+  mix-blend-mode: multiply;
+  pointer-events: none;
+}
+
+/* Warm ambient gradient behind the cards */
+.notes__gradient {
+  position: absolute;
+  inset: 0;
+  background:
+    radial-gradient(ellipse 60% 40% at 20% 60%, rgba(191, 166, 160, 0.12) 0%, transparent 70%),
+    radial-gradient(ellipse 50% 50% at 80% 30%, rgba(232, 222, 213, 0.25) 0%, transparent 70%);
+  pointer-events: none;
+}
+
+.notes .container { position: relative; z-index: 1; }
+
+/* Note card grid */
+.notes__grid {
+  display: grid;
+  grid-template-columns: repeat(4, minmax(0, 1fr));
+  gap: 1.15rem;
+  align-items: start;
+  max-width: 980px;
+  margin: 0 auto;
+}
+
+/* ---- The note card itself ---- */
+.note-card {
+  position: relative;
+  /* Subtle alternating rotation for a placed/physical feel */
+  transition:
+    transform  var(--duration) var(--ease-out),
+    box-shadow var(--duration) var(--ease-out);
+}
+
+/* Rotations — each card feels placed by hand */
+.note-card:nth-child(1) { transform: rotate(-0.6deg) translateY(2px);  }
+.note-card:nth-child(2) { transform: rotate( 0.5deg) translateY(-3px); }
+.note-card:nth-child(3) { transform: rotate(-0.3deg) translateY(4px);  }
+.note-card:nth-child(4) { transform: rotate( 0.7deg) translateY(0px);  }
+.note-card:nth-child(5) { transform: rotate(-0.5deg) translateY(-2px); }
+.note-card:nth-child(6) { transform: rotate( 0.4deg) translateY(3px);  }
+
+.note-card:hover {
+  transform: rotate(0deg) translateY(-6px) !important;
+  box-shadow: var(--shadow-lift);
+  z-index: 2;
+}
+
+/* Wide card: spans 2 columns */
+.note-card--wide {
+  grid-column: span 2;
+  width: 100%;
+  max-width: 520px;
+  justify-self: center;
+}
+
+/* The paper surface inside the card */
+.note-card__paper {
+  background: var(--paper);
+  /* Multi-layer shadow: ambient + key + paper-edge micro-shadow */
+  box-shadow: var(--shadow-note);
+  border-radius: var(--radius-sm);
+  padding: 1.65rem 1.45rem 2rem;
+  position: relative;
+  overflow: hidden;
+  /* Subtle inner texture gradient — simulates paper tooth */
+  background-image:
+    linear-gradient(
+      135deg,
+      rgba(255, 255, 255, 0.5) 0%,
+      transparent 50%,
+      rgba(200, 185, 175, 0.06) 100%
+    );
+}
+
+/* Paper edge line at top — like a legal pad rule */
+.note-card__paper::before {
+  content: '';
+  position: absolute;
+  top: 1rem;
+  left: 1.35rem;
+  right: 1.35rem;
+  height: 1px;
+  background: rgba(191, 166, 160, 0.2);
+}
+
+/* Note text */
+.note-card__paper p {
+  font-family: var(--font-serif);
+  font-size: 1rem;
+  font-weight: 300;
+  color: var(--charcoal);
+  line-height: 1.75;
+}
+
+/* "dear stranger," opener */
+.note-card__salutation {
+  font-family: var(--font-sans) !important;
+  font-size: 0.72rem !important;
+  font-weight: 400 !important;
+  color: var(--blush) !important;
+  letter-spacing: 0.1em;
+  margin-bottom: 0.75rem !important;
+  line-height: 1 !important;
+}
+
+/* "DSP" signature */
+.note-card__sig {
+  font-family: var(--font-sans) !important;
+  font-size: 0.7rem !important;
+  font-weight: 500 !important;
+  color: var(--blush) !important;
+  letter-spacing: 0.18em;
+  margin-top: 1.1rem !important;
+  line-height: 1 !important;
+}
+
+/* Folded corner — bottom right */
+.note-card__corner {
+  position: absolute;
+  bottom: 0;
+  right: 0;
+  width: 28px;
+  height: 28px;
+  /* Triangle cut using two gradients */
+  background:
+    linear-gradient(225deg,
+      var(--beige) 50%,
+      var(--paper) 50%
+    );
+  opacity: 0.85;
+  border-top-left-radius: 3px;
+}
+
+/* Push-pin dot — top center, optional decoration */
+.note-card__pin {
+  position: absolute;
+  top: -5px;
+  left: 50%;
+  transform: translateX(-50%);
+  width: 10px;
+  height: 10px;
+  border-radius: 50%;
+  background: var(--blush-light);
+  box-shadow: 0 2px 4px rgba(107, 79, 79, 0.2);
+}
+
+
+/* ============================================================
+   10. CITY DROPS SECTION
+   ============================================================ */
+.drops {
+  background: var(--beige);
+}
+
+.drops__wash {
+  position: absolute;
+  inset: 0;
+  background: linear-gradient(
+    to bottom,
+    rgba(232, 222, 213, 0.5) 0%,
+    var(--beige) 30%,
+    var(--beige) 70%,
+    rgba(240, 232, 223, 0.8) 100%
+  );
+  pointer-events: none;
+}
+
+.drops__grid {
+  display: grid;
+  grid-template-columns: repeat(4, 1fr);
+  gap: 1.25rem;
+  margin-bottom: var(--space-md);
+  position: relative;
+  z-index: 1;
+}
+
+/* Individual drop card */
+.drop-card {
+  background: var(--paper);
+  border-radius: var(--radius-md);
+  overflow: hidden;
+  box-shadow: var(--shadow-card);
+  transition:
+    transform  var(--duration) var(--ease-out),
+    box-shadow var(--duration) var(--ease-out);
+}
+
+.drop-card:hover {
+  transform: translateY(-6px);
+  box-shadow: var(--shadow-lift);
+}
+
+/* Image slot */
+.drop-card__image {
+  height: 76px;
+  background-color: var(--beige-mid); /* fallback if no image */
+  background-image:
+    linear-gradient(135deg, rgba(251, 247, 243, 0.44), transparent 48%),
+    radial-gradient(circle at 22% 34%, rgba(191, 166, 160, 0.18), transparent 28%),
+    linear-gradient(to bottom, var(--paper-aged), var(--beige));
+  background-size: cover;
+  background-position: center;
+  position: relative;
+}
+
+/* Soft blank photo placeholder, kept intentionally quiet */
+.drop-card__image::after {
+  content: '';
+  position: absolute;
+  inset: 0.75rem;
+  border: 1px solid rgba(107, 79, 79, 0.08);
+  border-radius: var(--radius-sm);
+  background:
+    linear-gradient(to right, transparent, rgba(255, 255, 255, 0.18), transparent);
+}
+
+/* Card body */
+.drop-card__body {
+  padding: 1.25rem 1.15rem 1.55rem;
+}
+
+.drop-card__header {
+  display: flex;
+  align-items: flex-start;
+  justify-content: space-between;
+  gap: 0.65rem;
+  margin-bottom: 1rem;
+  flex-wrap: wrap;
+}
+
+.drop-card__city {
+  font-family: var(--font-serif);
+  font-size: 1.2rem;
+  font-weight: 400;
+  color: var(--brown);
+  line-height: 1.2;
+  white-space: nowrap;
+}
+
+/* Status badge */
+.drop-card__badge {
+  flex-shrink: 0;
+  font-size: 0.58rem;
+  font-weight: 500;
+  letter-spacing: 0.1em;
+  text-transform: uppercase;
+  color: var(--brown);
+  background: rgba(191, 166, 160, 0.18);
+  border: 1px solid rgba(191, 166, 160, 0.45);
+  padding: 0.24rem 0.58rem;
+  border-radius: var(--radius-pill);
+  white-space: nowrap;
+  margin-top: 3px;
+}
+
+/* The note content inside the drop card */
+.drop-card__note {
+  font-family: var(--font-serif);
+  font-size: 0.95rem;
+  font-weight: 300;
+  color: var(--charcoal);
+  line-height: 1.85;
+  margin-bottom: 1rem;
+  padding-left: 0.75rem;
+  border-left: 2px solid rgba(191, 166, 160, 0.35);
+}
+
+/* Small metadata line */
+.drop-card__meta {
+  font-size: 0.72rem;
+  color: var(--gray-light);
+  letter-spacing: 0.04em;
+}
+
+/* Footer note under grid */
+.drops__coda {
+  text-align: center;
+  font-size: 0.9rem;
+  color: var(--gray);
+  line-height: 2;
+  position: relative;
+  z-index: 1;
+}
+
+.drops__coda a {
+  color: var(--brown);
+  border-bottom: 1px solid var(--beige-mid);
+  transition: border-color var(--duration) var(--ease-out);
+}
+
+.drops__coda a:hover { border-color: var(--blush); }
+
+
+/* ============================================================
+   11. ARCHIVE / DIGITAL PRESENCE
+   ============================================================ */
+.archive {
+  background: var(--cream-warm);
+  text-align: center;
+}
+
+.archive__bg {
+  position: absolute;
+  inset: 0;
+  background-size: cover;
+  background-position: center;
+  background-color: var(--beige);
+  opacity: 0.12;
+  filter: blur(2px) saturate(0.6);
+  z-index: 0;
+}
+
+/* Extra warm overlay on top of image */
+.archive__overlay {
+  position: absolute;
+  inset: 0;
+  background: linear-gradient(
+    to bottom,
+    var(--cream-warm) 0%,
+    rgba(240, 232, 223, 0.85) 50%,
+    var(--cream-warm) 100%
+  );
+  z-index: 1;
+}
+
+.archive .container { position: relative; z-index: 2; }
+
+/* Platform list */
+.archive__platforms {
+  display: flex;
+  flex-direction: column;
+  border: 1px solid var(--beige-mid);
+  border-radius: var(--radius-md);
+  overflow: hidden;
+  /* Thin gap acts as divider */
+  gap: 1px;
+  background: var(--beige-mid);
+  margin-top: var(--space-md);
+  box-shadow: var(--shadow-sm);
+}
+
+.platform-link {
+  display: flex;
+  align-items: center;
+  gap: 1.5rem;
+  padding: 1.5rem 2rem;
+  background: var(--paper);
+  transition: background var(--duration) var(--ease-out);
+  text-align: left;
+}
+
+.platform-link:hover { background: var(--beige); }
+
+.platform-link__icon {
+  width: 38px;
+  height: 38px;
+  color: var(--blush);
+  flex-shrink: 0;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+}
+
+.platform-link__icon svg { width: 22px; height: 22px; }
+
+.platform-link__text {
+  flex: 1;
+  display: flex;
+  flex-direction: column;
+  gap: 0.15rem;
+}
+
+.platform-link__name {
+  font-size: 0.95rem;
+  font-weight: 400;
+  color: var(--charcoal);
+}
+
+.platform-link__handle {
+  font-size: 0.8rem;
+  color: var(--gray);
+}
+
+.platform-link__arrow {
+  color: var(--blush);
+  font-size: 1rem;
+  opacity: 0;
+  transform: translateX(-8px);
+  transition:
+    opacity    var(--duration) var(--ease-out),
+    transform  var(--duration) var(--ease-out);
+}
+
+.platform-link:hover .platform-link__arrow {
+  opacity: 1;
+  transform: translateX(0);
+}
+
+
+/* ============================================================
+   12. CONTACT / COLLABORATE
+   ============================================================ */
+.contact {
+  background: var(--white-warm);
+  text-align: center;
+}
+
+.contact__wash {
+  position: absolute;
+  inset: 0;
+  background: linear-gradient(
+    to bottom right,
+    rgba(232, 222, 213, 0.3) 0%,
+    transparent 60%
+  );
+  pointer-events: none;
+}
+
+.contact .container { position: relative; z-index: 1; }
+
+.contact__intro {
+  font-size: 1rem;
+  color: var(--gray);
+  line-height: 1.9;
+  margin-bottom: var(--space-lg);
+  max-width: 50ch;
+  margin-left: auto;
+  margin-right: auto;
+}
+
+.contact__cards {
+  display: grid;
+  grid-template-columns: repeat(3, 1fr);
+  gap: 1.25rem;
+  margin-bottom: var(--space-lg);
+  text-align: left;
+}
+
+.contact-card {
+  background: var(--paper);
+  border-radius: var(--radius-md);
+  padding: 2.25rem 1.75rem;
+  border: 1px solid var(--beige-mid);
+  box-shadow: var(--shadow-sm);
+  transition:
+    border-color var(--duration) var(--ease-out),
+    box-shadow   var(--duration) var(--ease-out),
+    transform    var(--duration) var(--ease-out);
+}
+
+.contact-card:hover {
+  border-color: var(--blush-light);
+  box-shadow: var(--shadow-card);
+  transform: translateY(-3px);
+}
+
+.contact-card__icon {
+  font-size: 0.9rem;
+  color: var(--blush);
+  margin-bottom: 1rem;
+  line-height: 1;
+}
+
+.contact-card h3 {
+  font-family: var(--font-serif);
+  font-weight: 400;
+  font-size: 1.2rem;
+  color: var(--brown);
+  margin-bottom: 0.75rem;
+  line-height: 1.3;
+}
+
+.contact-card p {
+  font-size: 0.9rem;
+  color: var(--gray);
+  line-height: 1.75;
+  margin-bottom: 1.5rem;
+}
+
+.contact-card__link {
+  font-size: 0.8rem;
+  color: var(--brown);
+  letter-spacing: 0.05em;
+  border-bottom: 1px solid var(--beige-mid);
+  padding-bottom: 1px;
+  transition:
+    color        var(--duration) var(--ease-out),
+    border-color var(--duration) var(--ease-out);
+}
+
+.contact-card__link:hover {
+  color: var(--blush);
+  border-color: var(--blush);
+}
+
+/* Email closing block */
+.contact__closing {
+  padding-top: var(--space-md);
+  border-top: 1px solid var(--beige-mid);
+}
+
+.contact__closing p {
+  font-size: 0.8rem;
+  letter-spacing: 0.1em;
+  text-transform: uppercase;
+  color: var(--gray-light);
+  margin-bottom: 0.75rem;
+}
+
+.contact__email {
+  font-family: var(--font-serif);
+  font-size: 1.25rem;
+  color: var(--brown);
+  border-bottom: 1px solid var(--beige-mid);
+  padding-bottom: 2px;
+  transition: border-color var(--duration) var(--ease-out);
+}
+
+.contact__email:hover { border-color: var(--blush); }
+
+
+/* ============================================================
+   13. FOOTER
+   ============================================================ */
+.footer {
+  background: var(--brown-deep);
+  color: var(--cream);
+  padding: var(--space-lg) var(--space-md);
+  text-align: center;
+}
+
+/* Noise grain overlay — CSS only, adds warmth to solid bg */
+.footer::before {
+  content: '';
+  position: absolute;
+  inset: 0;
+  opacity: 0.04;
+  background-image: url("data:image/svg+xml,%3Csvg viewBox='0 0 256 256' xmlns='http://www.w3.org/2000/svg'%3E%3Cfilter id='noise'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='0.9' numOctaves='4' stitchTiles='stitch'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23noise)' opacity='1'/%3E%3C/svg%3E");
+  background-size: 200px;
+  pointer-events: none;
+}
+
+.footer .container {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 1.5rem;
+  position: relative;
+  z-index: 1;
+}
+
+.footer__logo {
+  font-family: var(--font-serif);
+  font-size: 1.6rem;
+  font-weight: 300;
+  letter-spacing: 0.06em;
+  color: var(--cream);
+}
+
+.footer__tagline {
+  font-size: 0.78rem;
+  color: var(--blush-light);
+  letter-spacing: 0.1em;
+}
+
+.footer__nav {
+  display: flex;
+  gap: 2.5rem;
+  flex-wrap: wrap;
+  justify-content: center;
+}
+
+.footer__nav a {
+  font-size: 0.75rem;
+  letter-spacing: 0.12em;
+  color: rgba(245, 239, 232, 0.45);
+  transition: color var(--duration) var(--ease-out);
+}
+.footer__nav a:hover { color: var(--cream); }
+
+.footer__copy {
+  font-size: 0.7rem;
+  color: rgba(245, 239, 232, 0.25);
+  letter-spacing: 0.05em;
+  padding-top: 1.25rem;
+  border-top: 1px solid rgba(245, 239, 232, 0.1);
+  width: 100%;
+  text-align: center;
+}
+
+
+/* ============================================================
+   14. SCROLL-REVEAL ANIMATIONS
+   JS adds .is-visible to .reveal elements via IntersectionObserver
+   ============================================================ */
+.reveal {
+  opacity: 0;
+  transform: translateY(24px);
+  transition:
+    opacity   0.75s var(--ease-out),
+    transform 0.75s var(--ease-out);
+}
+
+.reveal.is-visible {
+  opacity: 1;
+  transform: translateY(0);
+}
+
+/* Delay classes for staggered reveals */
+.reveal--d1 { transition-delay: 0.08s; }
+.reveal--d2 { transition-delay: 0.18s; }
+.reveal--d3 { transition-delay: 0.28s; }
+.reveal--d4 { transition-delay: 0.38s; }
+.reveal--d5 { transition-delay: 0.48s; }
+
+
+/* ============================================================
+   15. RESPONSIVE — TABLET (max 960px)
+   ============================================================ */
+@media (max-width: 960px) {
+
+  :root {
+    --space-xl: 6rem;
+  }
+
+  /* Hide desktop nav links, show hamburger */
+  .nav__links { display: none; }
+  .nav__toggle { display: flex; }
+
+  /* Pillars stack */
+  .about__pillars {
+    grid-template-columns: 1fr 1fr;
+    gap: 2rem;
+  }
+
+  /* Notes: 2 columns */
+  .notes__grid {
+    grid-template-columns: repeat(2, 1fr);
+  }
+  .note-card--wide { grid-column: span 2; }
+
+  /* Drops: 2 columns */
+  .drops__grid {
+    grid-template-columns: repeat(2, 1fr);
+  }
+
+  /* Contact: 1 column */
+  .contact__cards {
+    grid-template-columns: 1fr;
+  }
+}
+
+
+/* ============================================================
+   16. RESPONSIVE — MOBILE (max 600px)
+   ============================================================ */
+@media (max-width: 600px) {
+
+  :root {
+    --space-xl:  4rem;
+    --space-lg:  2.5rem;
+    --space-md:  1.5rem;
+  }
+
+  .nav { padding: 0 1.25rem; }
+
+  .hero__logo { width: min(68vw, 280px); }
+
+  /* Notes: single column */
+  .notes__grid {
+    grid-template-columns: 1fr;
+  }
+  .note-card--wide { grid-column: span 1; }
+
+  /* Drops: single column */
+  .drops__grid {
+    grid-template-columns: 1fr;
+  }
+
+  /* Pillars: single column */
+  .about__pillars {
+    grid-template-columns: 1fr;
+  }
+
+  /* Hero buttons stack */
+  .hero__actions {
+    flex-direction: column;
+    align-items: center;
+  }
+  .btn {
+    width: 100%;
+    max-width: 280px;
+    text-align: center;
+  }
+
+  .footer__nav { gap: 1.5rem; }
+
+  .platform-link { padding: 1.25rem 1.25rem; }
+}
